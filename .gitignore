@@ -1,0 +1,7 @@
+# 独立源码仓库、项目内技能及本地运行数据
+/src/
+/.agent/
+
+# 机器配置与凭据只留在本机
+/config/global.md
+/config/machines/
