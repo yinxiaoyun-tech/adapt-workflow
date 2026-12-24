@@ -1,6 +1,6 @@
 # vLLM-Ascend 适配项目操作约定
 
-本项目接收 vLLM 或 SGLang 的上游 PR，逐项评估其行为，针对 Ascend 缺口交付经过社区验证的 vLLM-Ascend PR。以下路径均相对本文件所在的项目根目录。只做文档或配置工作时，按任务范围操作，无需启动远程验证或创建 fork。
+本项目接收 vLLM 或 SGLang 的上游 PR，逐项评估其行为，针对 Ascend 缺口交付经过社区验证的 vLLM-Ascend PR。文档链接相对于本文件，运行路径相对于包含 `.agents/skills/ascend-pr-adaptation/` 的工作区根目录。只做文档或配置工作时，按任务范围操作，无需启动远程验证或创建 fork。
 
 ## 开始任务
 

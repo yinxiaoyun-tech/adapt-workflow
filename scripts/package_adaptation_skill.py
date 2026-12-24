@@ -1,44 +1,29 @@
-"""将仓库工作流文档同步到可单独安装的适配 Skill。"""
+"""检查独立安装的适配 Skill 是否带齐引用的文档和模板。"""
 
 import argparse
+import re
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1]
-REFERENCES = ROOT / ".agents" / "skills" / "ascend-pr-adaptation" / "references"
-DOCUMENTS = (
-    "AGENTS.md",
-    "README.md",
-    "batch.md",
-    "validation.md",
-    "mindie-runbook.md",
-    "config/global.example.md",
-    "templates/task.md",
-)
+SKILL = Path(__file__).resolve().parents[1] / ".agents" / "skills" / "ascend-pr-adaptation"
+LOCAL_LINK = re.compile(r"\]\(([^)\s]+)\)")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="检查已有副本是否与仓库文档一致")
-    args = parser.parse_args()
+    parser.add_argument("--check", action="store_true", help="检查随包引用（默认行为）")
+    parser.parse_args()
 
-    changed = []
-    for name in DOCUMENTS:
-        source = (ROOT / name).read_bytes()
-        target = REFERENCES / name
-        if target.is_file():
-            current = target.read_bytes()
-            if current.replace(b"\r\n", b"\n") == source.replace(b"\r\n", b"\n"):
+    if not (SKILL / "SKILL.md").is_file():
+        parser.error("缺少技能入口 SKILL.md")
+    for document in sorted(SKILL.rglob("*.md")):
+        for link in LOCAL_LINK.findall(document.read_text(encoding="utf-8")):
+            if link.startswith(("https://", "http://", "#")):
                 continue
-        changed.append(name)
-        if not args.check:
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(source)
-
-    if args.check and changed:
-        print("Skill 文档副本缺失或过期：" + "、".join(changed))
-        return 1
-    print(f"Skill 文档已同步（更新 {len(changed)} 份）")
+            target = (document.parent / link.partition("#")[0]).resolve()
+            if not target.is_relative_to(SKILL) or not target.is_file():
+                parser.error(f"{document.relative_to(SKILL)} 引用了包外或缺失的文件 {link}")
+    print("Skill 文档引用检查通过")
     return 0
 
 

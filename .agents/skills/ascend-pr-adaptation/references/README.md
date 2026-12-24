@@ -21,7 +21,7 @@ cd adapt-workflow
 
 需要远端验证时，按 [AGENTS.md](AGENTS.md#选择全局配置) 用配置模板建立本机配置。技能已带齐工作流、验证手册和任务模板。
 
-维护工作流文档后，从仓库根目录运行 `python scripts/package_adaptation_skill.py` 更新随包副本。用 `--check` 核对副本和仓库文档是否一致。
+工作流文档和模板统一维护在技能的 `references/` 目录。完整仓库中可从根目录运行 `python scripts/package_adaptation_skill.py --check` 检查技能内的文档引用。
 
 ## 工作安排
 
@@ -77,7 +77,7 @@ cd adapt-workflow
 从本项目启动。已配置的机器只需提供上游 PR 信息。切换机器或覆盖默认配置时再填写可选项。新机器可使用 [全局配置模板](config/global.example.md)。
 
 ```text
-请按 AGENTS.md 加载配置并准备环境，按 README.md 执行适配，用 templates/task.md 维护任务记录。
+请使用 $ascend-pr-adaptation，按技能内的 AGENTS.md 加载配置并准备环境，按 README.md 执行适配，用 templates/task.md 维护任务记录。
 上游 PR 信息    <粘贴完整条目或链接>
 可选覆盖项      <机器配置名、目标分支、资源与运行环境限制、测试输入要求、交付范围>
 
