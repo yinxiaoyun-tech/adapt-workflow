@@ -1,9 +1,9 @@
 # 独立源码仓库、本地安装的技能和运行数据
 /src/
-/.agent/*
-!/.agent/skills/
-/.agent/skills/*
-!/.agent/skills/ascend-pr-adaptation/
+/.agents/*
+!/.agents/skills/
+/.agents/skills/*
+!/.agents/skills/ascend-pr-adaptation/
 
 # 机器配置与凭据只留在本机
 /config/global.md

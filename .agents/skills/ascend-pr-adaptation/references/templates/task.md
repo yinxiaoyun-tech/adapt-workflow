@@ -1,6 +1,6 @@
 # 上游 PR 适配任务单
 
-每条上游 PR 在 `.agent/runs/<任务标识>/task.md` 保留一份。更新顶部进展，执行和评审历史按时间追加。遵循项目根目录的 `README.md`、`validation.md` 和 `batch.md`。已有组织 Issue 时保留首行标记和雷达快照，只更新获授权的人工维护区。
+每条上游 PR 在 `.agents/runs/<任务标识>/task.md` 保留一份。更新顶部进展，执行和评审历史按时间追加。遵循项目根目录的 `README.md`、`validation.md` 和 `batch.md`。已有组织 Issue 时保留首行标记和雷达快照，只更新获授权的人工维护区。
 
 ## 当前进展
 

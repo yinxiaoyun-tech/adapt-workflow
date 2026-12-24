@@ -17,7 +17,7 @@ git clone https://github.com/yinxiaoyun-tech/adapt-workflow.git
 cd adapt-workflow
 ```
 
-从仓库根目录启动 Codex，使用 `$ascend-pr-adaptation` 并提供上游 PR 链接、雷达条目或适配 Issue。也可以将完整的 `.agent/skills/ascend-pr-adaptation/` 安装到工作区的同名路径。若宿主未发现 `.agent/skills`，直接在指令中指定 `.agent/skills/ascend-pr-adaptation/SKILL.md`。
+从仓库根目录启动 Codex，使用 `$ascend-pr-adaptation` 并提供上游 PR 链接、雷达条目或适配 Issue。也可以将完整的 `.agents/skills/ascend-pr-adaptation/` 安装到工作区的同名路径。若宿主未发现 `.agents/skills`，直接在指令中指定 `.agents/skills/ascend-pr-adaptation/SKILL.md`。
 
 需要远端验证时，按 [AGENTS.md](AGENTS.md#选择全局配置) 用配置模板建立本机配置。技能已带齐工作流、验证手册和任务模板。
 
@@ -35,7 +35,7 @@ cd adapt-workflow
 | ⑤ 验证与提 PR | 按社区模板创建草稿 PR，收集实机和 CI 证据 | 适用的验证项通过，更新正文，以草稿状态交接并等待用户指令 | 验证中 |
 | ⑥ 评审与交付 | 按用户后续指令将原 PR 转为可评审，处理反馈、复测并核对合入门禁 | PR 可合入，交付记录齐全 | 待合入 |
 
-**开始一条任务时**，Agent 按 [AGENTS.md](AGENTS.md) 选择机器配置，在 `src/` 准备两套配对源码，在 `.agent/skills/` 安装所需技能。新任务将 [适配任务单](templates/task.md) 复制到 `.agent/runs/<任务标识>/task.md`，填入上游链接和评估基线。再次处理同一条上游 PR 时复用原任务单，按用例编号关联每次运行和证据。
+**开始一条任务时**，Agent 按 [AGENTS.md](AGENTS.md) 选择机器配置，在 `src/` 准备两套配对源码，在 `.agents/skills/` 安装所需技能。新任务将 [适配任务单](templates/task.md) 复制到 `.agents/runs/<任务标识>/task.md`，填入上游链接和评估基线。再次处理同一条上游 PR 时复用原任务单，按用例编号关联每次运行和证据。
 
 所有任务先完成接收和范围复核。按行为分流，同一上游 PR 的独立行为可以分别推进。
 
@@ -53,7 +53,7 @@ cd adapt-workflow
 
 | 层次 | 运行位置与准备内容 | 就绪条件 |
 | --- | --- | --- |
-| 项目 Skill | 在 `.agent/skills/` 按需读取技能，核对 `.agent/mindie-source.json` 中的来源和提交 | 能找到对应版本的入口和资源。项目原有的三个 Skill 与新版目录布局有差异，按安装版本选择 |
+| 项目 Skill | 在 `.agents/skills/` 按需读取技能，核对 `.agents/mindie-source.json` 中的来源和提交 | 能找到对应版本的入口和资源。项目原有的三个 Skill 与新版目录布局有差异，按安装版本选择 |
 | 控制端 CLI 或 MCP | 所查 CLI 需要 Python 3.11+、PyYAML 和 packaging。远程操作遵循机器配置指定的通道，限定 WSL 时在指定发行版内执行 | 运行 `mindie --version`、`mindie doctor --json` 并检查所需子命令，或确认会话已暴露等价 MCP 工具。只安装 Skill 不代表工具已接入 |
 | 目标运行环境 | 按用例选择宿主机、任务容器或社区 CI，按需准备配套源码、编译产物及测试输入 | 目标身份、运行版本、依赖、实际导入路径和设备范围符合任务单。控制端无需安装推理软件栈 |
 

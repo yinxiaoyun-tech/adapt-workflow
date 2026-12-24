@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-REFERENCES = ROOT / ".agent" / "skills" / "ascend-pr-adaptation" / "references"
+REFERENCES = ROOT / ".agents" / "skills" / "ascend-pr-adaptation" / "references"
 DOCUMENTS = (
     "AGENTS.md",
     "README.md",

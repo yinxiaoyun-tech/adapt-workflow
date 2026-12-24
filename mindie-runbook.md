@@ -15,7 +15,7 @@
 
 ## 按任务选择技能
 
-项目现有三技能布局对应 [GitHub 镜像 `de92a28`](https://github.com/mindie-agent/mindie-agent/tree/de92a2890e56b763c642fbf5742f090e94a0d5fe/plugins/generated/codex/plugins/mindie-agent/skills)。按 `.agent/mindie-source.json` 和 `.agent/skills/` 核对实际版本。
+项目现有三技能布局对应 [GitHub 镜像 `de92a28`](https://github.com/mindie-agent/mindie-agent/tree/de92a2890e56b763c642fbf5742f090e94a0d5fe/plugins/generated/codex/plugins/mindie-agent/skills)。按 `.agents/mindie-source.json` 和 `.agents/skills/` 核对实际版本。
 
 | 项目技能 | 按需读取的内容 |
 | --- | --- |
@@ -34,7 +34,7 @@ for name in "${TASK_ID:?请设置任务标识}" "${RUN_ID:?请设置本次运行
 do
   case "$name" in .|..|*/*|*\\*) exit 1 ;; esac
 done
-TASK_DIR="$PWD/.agent/runs/$TASK_ID"
+TASK_DIR="$PWD/.agents/runs/$TASK_ID"
 RUN_DIR="$TASK_DIR/$RUN_ID"
 test -f "$TASK_DIR/task.md" || exit 1
 mkdir -- "$RUN_DIR" || exit 1

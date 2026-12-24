@@ -7,9 +7,9 @@ description: 评估 vLLM 或 SGLang 上游 PR 对 vLLM-Ascend 的适用性，按
 
 ## 确定工作区和输入
 
-从包含 `.agent/skills/ascend-pr-adaptation/` 的工作区根目录运行。完整仓库和只安装技能目录的方式均可用。随包文档中的项目路径以该工作区为根，例如 `src/`、`config/` 和 `.agent/runs/`。从下表打开文档和模板。完整 `adapt-workflow` 仓库中的任务以其根目录的对应文件为准。
+从包含 `.agents/skills/ascend-pr-adaptation/` 的工作区根目录运行。完整仓库和只安装技能目录的方式均可用。随包文档中的项目路径以该工作区为根，例如 `src/`、`config/` 和 `.agents/runs/`。从下表打开文档和模板。完整 `adapt-workflow` 仓库中的任务以其根目录的对应文件为准。
 
-输入可以是 vLLM 或 SGLang 上游 PR 链接、雷达条目、适配 Issue，或已有任务和明确的续接指令。先确认交付范围。通过 `owner/repo#编号` 查找并复用原任务单，新任务从随包模板建立 `.agent/runs/<任务标识>/task.md`。多条任务各用一份任务单。
+输入可以是 vLLM 或 SGLang 上游 PR 链接、雷达条目、适配 Issue，或已有任务和明确的续接指令。先确认交付范围。通过 `owner/repo#编号` 查找并复用原任务单，新任务从随包模板建立 `.agents/runs/<任务标识>/task.md`。多条任务各用一份任务单。
 
 | 何时读取 | 随包资源 |
 | --- | --- |
