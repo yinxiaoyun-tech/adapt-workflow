@@ -24,14 +24,16 @@ def main():
 
     changed = []
     for name in DOCUMENTS:
-        source = (ROOT / name).read_text(encoding="utf-8")
+        source = (ROOT / name).read_bytes()
         target = REFERENCES / name
-        if target.is_file() and target.read_text(encoding="utf-8") == source:
-            continue
+        if target.is_file():
+            current = target.read_bytes()
+            if current.replace(b"\r\n", b"\n") == source.replace(b"\r\n", b"\n"):
+                continue
         changed.append(name)
         if not args.check:
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(source, encoding="utf-8", newline="\n")
+            target.write_bytes(source)
 
     if args.check and changed:
         print("Skill 文档副本缺失或过期：" + "、".join(changed))
